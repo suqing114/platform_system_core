@@ -77,7 +77,12 @@ static const struct fs_path_config android_dirs[] = {
     { 00751, AID_ROOT,         AID_SHELL,        0, "system/bin" },
     { 00755, AID_ROOT,         AID_ROOT,         0, "system/etc/ppp" },
     { 00755, AID_ROOT,         AID_SHELL,        0, "system/vendor" },
-    { 00750, AID_ROOT,         AID_SHELL,        0, "system/xbin" },
+    // NOTE (liuqin): AOSP uses 0750 here because /system/xbin was the
+    // legacy home of the debug-only set-uid su, which this ROM does not
+    // ship. 0750 makes the directory non-traversable for unprivileged
+    // apps, so anything Magisk places inside becomes unreachable; match
+    // /system/bin (0751) so the directory behaves like the other bin dirs.
+    { 00751, AID_ROOT,         AID_SHELL,        0, "system/xbin" },
     { 00751, AID_ROOT,         AID_SHELL,        0, "system_ext/bin" },
     { 00751, AID_ROOT,         AID_SHELL,        0, "vendor/bin" },
     { 00755, AID_ROOT,         AID_SHELL,        0, "vendor" },
